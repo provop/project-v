@@ -1,0 +1,6 @@
+# Motion studies
+
+- [Vasari](https://motionsites.ai/design/vhs-archive) and [live demo](https://motionsites.ai/preview/vhs-archive). The free prompt describes a continuous shelf with a face-on selection and snapping under drag. In the live demo a click turned a spine into the featured cover and another click enlarged it into a detail page. On a phone the adjacent covers stay partially visible. Adapt this to five original prints, scroll-driven framing and direct controls. No imported VHS images, fonts or source.
+- [Lumenvox Atelier lesson](https://www.motionsites.ai/lesson/build-animated-website-with-ai). The public example layers scenery under type and staggers navigation. Use a single local landscape and mask the lettering separately. Use GSAP and Lenis already in the app. Omit the video stream, external fonts and theme styling.
+- [Cosmos](https://www.cosmos.so/) gives search visual priority. [Milanote](https://milanote.com/) combines writing and imagery. [Eagle](https://en.eagle.cool/) separates navigation from media. The public websites informed hierarchy only. No signed-in screens or assets were used.
+- New artwork generated with OpenAI image generation for this project. The mountain frame and the four photographic studies are introductory illustrations. They are never inserted into saved projects.

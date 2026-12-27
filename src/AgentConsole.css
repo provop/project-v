@@ -1,0 +1,270 @@
+.agent-console {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 11;
+  width: min(100vw, 420px);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: -14px 0 44px #18171424;
+  animation: agent-slide .28s var(--ease);
+}
+
+@keyframes agent-slide {
+  from { transform: translateX(18px); opacity: .9 }
+  to { transform: translateX(0); opacity: 1 }
+}
+
+.agent-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px 16px;
+  background: var(--night);
+  color: #f8f5ed;
+}
+
+.agent-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f49f7f;
+  margin-bottom: 6px;
+}
+
+.agent-header h2 {
+  font-size: 1.55rem;
+  outline: 0;
+}
+
+.studio .agent-close {
+  min-width: 44px;
+  padding: 0;
+  color: #f8f5ed;
+}
+
+.studio .agent-close:not(:disabled):hover {
+  background-color: #36342e;
+}
+
+.agent-header :focus-visible {
+  outline-color: #f49f7f;
+}
+
+.agent-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.agent-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.agent-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.agent-section label,
+.agent-section h3 {
+  font-size: .95rem;
+  font-weight: 600;
+  letter-spacing: -.015em;
+}
+
+.agent-section select {
+  width: 100%;
+  min-height: 44px;
+}
+
+.agent-hint {
+  font-size: .86rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.agent-hint code {
+  font: 500 .78rem var(--mono);
+  background: var(--ash);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.agent-quick-row,
+.agent-playground,
+.agent-card-actions,
+.agent-bulk-review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.studio .agent-quick-row button,
+.studio .agent-playground button,
+.studio .agent-card-actions button,
+.studio .agent-bulk-review button {
+  border: 1px solid var(--line);
+  font-size: .83rem;
+  padding-inline: 12px;
+}
+
+.studio .agent-quick-row button {
+  flex: 1 1 140px;
+}
+
+.studio .agent-playground button {
+  background: var(--ash);
+  border-color: transparent;
+  font-size: .82rem;
+}
+
+.studio .agent-playground button:not(:disabled):hover {
+  background: #ded8cc;
+}
+
+.agent-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.agent-link {
+  font-size: .82rem;
+  color: var(--muted);
+  min-height: 36px;
+}
+
+.agent-pending-list,
+.agent-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agent-pending-card,
+.agent-log-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefa;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.agent-pending-card.destructive {
+  border-color: #d9a092;
+  background: #fdf4f0;
+}
+
+.agent-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.agent-card-meta .mono {
+  font-size: .71rem;
+  text-transform: none;
+}
+
+.agent-pending-card strong {
+  font-size: .92rem;
+  font-weight: 600;
+}
+
+.agent-pill {
+  font: 600 .68rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--ash);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.agent-pill.ok {
+  background: #dfeee5;
+  color: #1f4d35;
+}
+
+.agent-pill.pending_review {
+  background: #fae8cf;
+  color: #6f4007;
+}
+
+.agent-pill.denied,
+.agent-pill.error,
+.agent-pill.danger {
+  background: #f8ddd3;
+  color: #8f220e;
+}
+
+.agent-pill.rejected,
+.agent-pill.undone {
+  background: var(--ash);
+  color: var(--muted);
+}
+
+.agent-diff {
+  font-size: .8rem;
+  line-height: 1.4;
+  border-left: 2px solid var(--line);
+  padding-left: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.agent-diff span {
+  font-weight: 600;
+}
+
+.agent-diff-before {
+  color: var(--muted);
+}
+
+.agent-diff-after {
+  color: var(--ink);
+}
+
+.agent-card-actions {
+  justify-content: flex-end;
+}
+
+.agent-log-item p {
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+.agent-log-item small {
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-console {
+    animation: none;
+  }
+}

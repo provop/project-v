@@ -1,0 +1,58 @@
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import 'lenis/dist/lenis.css';
+@font-face {
+  font-family: 'DM Sans';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f5ef;
+  --ink: #201e1b;
+  --muted: #6b655d;
+  --line: #d6d1c7;
+  --ash: #eae6dc;
+  --red: #b63312;
+  --flare: #fc5526;
+  --night: #181714;
+  --mono: 'IBM Plex Mono', monospace;
+  --edge: clamp(20px, 4.3vw, 100px);
+  --ease: cubic-bezier(.22,.8,.22,1);
+  font: 440 100%/1.5 'DM Sans', sans-serif;
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--paper);
+  accent-color: var(--red);
+  scrollbar-color: #989286 transparent;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,figure { margin: 0 }
+body { min-width: 280px; -webkit-font-smoothing: antialiased }
+::selection { background: #ffb899; color: #25150f }
+h1,h2,h3 { text-wrap: balance; line-height: 1.06; font-weight: 560; letter-spacing: -.021em }
+button,select,input,textarea { color: inherit; font: inherit; min-width: 0 }
+button,select,a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button,a { color: inherit; text-decoration: none }
+button {
+  border: 0; background: none; padding: 0; display: inline-flex;
+  align-items: center; justify-content: center; gap: 8px; line-height: 1.2;
+  font-size: .9rem; font-weight: 570; cursor: pointer;
+  transition: background-color .2s,color .2s,border-color .2s,scale .18s var(--ease);
+}
+button:active:not(:disabled) { scale: .97 }
+button:disabled { cursor: not-allowed; opacity: .48 }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px }
+svg { flex-shrink: 0; stroke-width: 1.7 }
+input,select,textarea { border: 1px solid var(--line); border-radius: 8px; background: #fffefa; padding: 10px 12px; caret-color: var(--red) }
+input::placeholder,textarea::placeholder { color: var(--muted); opacity: 1 }
+select { cursor: pointer; text-overflow: ellipsis }
+textarea { resize: vertical }
+img,video { display: block; max-width: 100% }
+[hidden] { display: none !important }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.mark { display: block; width: 45px; height: auto; color: var(--flare) }
+.mono { font: 500 .74rem/1.4 var(--mono); letter-spacing: .055em; text-transform: uppercase }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}

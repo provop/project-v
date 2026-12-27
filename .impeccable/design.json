@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T17:16:58.235Z",
+  "title": "Design System: Project V",
+  "extensions": {
+    "colorMeta": {
+      "red": {
+        "role": "primary",
+        "displayName": "Brick red",
+        "canonical": "#b63312",
+        "tonalRamp": [
+          "oklch(15% 0.0415 34.35)",
+          "oklch(26% 0.0912 34.35)",
+          "oklch(38% 0.131 34.35)",
+          "oklch(49% 0.1728 34.35)",
+          "oklch(61% 0.1641 34.35)",
+          "oklch(72% 0.1244 34.35)",
+          "oklch(84% 0.0691 34.35)",
+          "oklch(95% 0.0207 34.35)"
+        ]
+      },
+      "red-hover": {
+        "role": "primary",
+        "displayName": "Deep brick",
+        "canonical": "#90280f",
+        "tonalRamp": [
+          "oklch(15% 0.0345 34.21)",
+          "oklch(26% 0.079 34.21)",
+          "oklch(38% 0.1134 34.21)",
+          "oklch(49% 0.1436 34.21)",
+          "oklch(61% 0.1364 34.21)",
+          "oklch(72% 0.1034 34.21)",
+          "oklch(84% 0.0574 34.21)",
+          "oklch(95% 0.0172 34.21)"
+        ]
+      },
+      "flare": {
+        "role": "primary",
+        "displayName": "Orange flare",
+        "canonical": "#fc5526",
+        "tonalRamp": [
+          "oklch(15% 0.0506 35.65)",
+          "oklch(26% 0.0872 35.65)",
+          "oklch(38% 0.1304 35.65)",
+          "oklch(49% 0.1651 35.65)",
+          "oklch(61% 0.2004 35.65)",
+          "oklch(72% 0.1518 35.65)",
+          "oklch(84% 0.0844 35.65)",
+          "oklch(95% 0.0253 35.65)"
+        ]
+      },
+      "prompt": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "#964128",
+        "tonalRamp": [
+          "oklch(15% 0.029 37.06)",
+          "oklch(26% 0.0665 37.06)",
+          "oklch(38% 0.0955 37.06)",
+          "oklch(49% 0.1209 37.06)",
+          "oklch(61% 0.1148 37.06)",
+          "oklch(72% 0.087 37.06)",
+          "oklch(84% 0.0483 37.06)",
+          "oklch(95% 0.0145 37.06)"
+        ]
+      },
+      "prompt-green": {
+        "role": "secondary",
+        "displayName": "Pine",
+        "canonical": "#2d4742",
+        "tonalRamp": [
+          "oklch(15% 0.0079 181.04)",
+          "oklch(26% 0.0182 181.04)",
+          "oklch(38% 0.0261 181.04)",
+          "oklch(49% 0.033 181.04)",
+          "oklch(61% 0.0314 181.04)",
+          "oklch(72% 0.0238 181.04)",
+          "oklch(84% 0.0132 181.04)",
+          "oklch(95% 0.004 181.04)"
+        ]
+      },
+      "prompt-charcoal": {
+        "role": "secondary",
+        "displayName": "Charcoal",
+        "canonical": "#484039",
+        "tonalRamp": [
+          "oklch(15% 0.0039 63.52)",
+          "oklch(26% 0.0088 63.52)",
+          "oklch(38% 0.0127 63.52)",
+          "oklch(49% 0.0161 63.52)",
+          "oklch(61% 0.0153 63.52)",
+          "oklch(72% 0.0116 63.52)",
+          "oklch(84% 0.0064 63.52)",
+          "oklch(95% 0.0019 63.52)"
+        ]
+      },
+      "note": {
+        "role": "secondary",
+        "displayName": "Straw",
+        "canonical": "#e9dfc2",
+        "tonalRamp": [
+          "oklch(15% 0.0096 91.21)",
+          "oklch(26% 0.022 91.21)",
+          "oklch(38% 0.0316 91.21)",
+          "oklch(49% 0.0399 91.21)",
+          "oklch(61% 0.0379 91.21)",
+          "oklch(72% 0.0288 91.21)",
+          "oklch(84% 0.016 91.21)",
+          "oklch(95% 0.0048 91.21)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f7f5ef",
+        "tonalRamp": [
+          "oklch(15% 0.002 91.48)",
+          "oklch(26% 0.0045 91.48)",
+          "oklch(38% 0.0065 91.48)",
+          "oklch(49% 0.0082 91.48)",
+          "oklch(61% 0.0078 91.48)",
+          "oklch(72% 0.0059 91.48)",
+          "oklch(84% 0.0033 91.48)",
+          "oklch(95% 0.001 91.48)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#201e1b",
+        "tonalRamp": [
+          "oklch(15% 0.0015 78.2)",
+          "oklch(26% 0.0035 78.2)",
+          "oklch(38% 0.0051 78.2)",
+          "oklch(49% 0.0064 78.2)",
+          "oklch(61% 0.0061 78.2)",
+          "oklch(72% 0.0046 78.2)",
+          "oklch(84% 0.0026 78.2)",
+          "oklch(95% 0.0008 78.2)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted brown",
+        "canonical": "#6b655d",
+        "tonalRamp": [
+          "oklch(15% 0.0035 75.25)",
+          "oklch(26% 0.008 75.25)",
+          "oklch(38% 0.0115 75.25)",
+          "oklch(49% 0.0145 75.25)",
+          "oklch(61% 0.0138 75.25)",
+          "oklch(72% 0.0105 75.25)",
+          "oklch(84% 0.0058 75.25)",
+          "oklch(95% 0.0017 75.25)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Warm line",
+        "canonical": "#d6d1c7",
+        "tonalRamp": [
+          "oklch(15% 0.0035 84.59)",
+          "oklch(26% 0.0081 84.59)",
+          "oklch(38% 0.0116 84.59)",
+          "oklch(49% 0.0147 84.59)",
+          "oklch(61% 0.014 84.59)",
+          "oklch(72% 0.0106 84.59)",
+          "oklch(84% 0.0059 84.59)",
+          "oklch(95% 0.0018 84.59)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "#eae6dc",
+        "tonalRamp": [
+          "oklch(15% 0.0034 88.69)",
+          "oklch(26% 0.0077 88.69)",
+          "oklch(38% 0.0111 88.69)",
+          "oklch(49% 0.0141 88.69)",
+          "oklch(61% 0.0134 88.69)",
+          "oklch(72% 0.0101 88.69)",
+          "oklch(84% 0.0056 88.69)",
+          "oklch(95% 0.0017 88.69)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#181714",
+        "tonalRamp": [
+          "oklch(15% 0.0014 91.64)",
+          "oklch(26% 0.0033 91.64)",
+          "oklch(38% 0.0048 91.64)",
+          "oklch(49% 0.006 91.64)",
+          "oklch(61% 0.0057 91.64)",
+          "oklch(72% 0.0043 91.64)",
+          "oklch(84% 0.0024 91.64)",
+          "oklch(95% 0.0007 91.64)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#fffaf1",
+        "tonalRamp": [
+          "oklch(15% 0.0031 82.4)",
+          "oklch(26% 0.0072 82.4)",
+          "oklch(38% 0.0103 82.4)",
+          "oklch(49% 0.013 82.4)",
+          "oklch(61% 0.0124 82.4)",
+          "oklch(72% 0.0094 82.4)",
+          "oklch(84% 0.0052 82.4)",
+          "oklch(95% 0.0016 82.4)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field white",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "oklch(15% 0.0013 95.1)",
+          "oklch(26% 0.003 95.1)",
+          "oklch(38% 0.0042 95.1)",
+          "oklch(49% 0.0054 95.1)",
+          "oklch(61% 0.0051 95.1)",
+          "oklch(72% 0.0039 95.1)",
+          "oklch(84% 0.0021 95.1)",
+          "oklch(95% 0.0006 95.1)"
+        ]
+      },
+      "search": {
+        "role": "neutral",
+        "displayName": "Search charcoal",
+        "canonical": "#34322c",
+        "tonalRamp": [
+          "oklch(15% 0.0026 91.67)",
+          "oklch(26% 0.0059 91.67)",
+          "oklch(38% 0.0085 91.67)",
+          "oklch(49% 0.0108 91.67)",
+          "oklch(61% 0.0102 91.67)",
+          "oklch(72% 0.0078 91.67)",
+          "oklch(84% 0.0043 91.67)",
+          "oklch(95% 0.0013 91.67)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Project V across the opening landscape."
+      },
+      "headline": {
+        "displayName": "Library heading",
+        "purpose": "Current library, collection or search results."
+      },
+      "title": {
+        "displayName": "Record title",
+        "purpose": "Names below gallery covers and beside list thumbnails."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Studio instructions, fields and descriptive text."
+      },
+      "label": {
+        "displayName": "Counter",
+        "purpose": "Chapter positions, item totals and status labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print",
+        "value": "0 20px 44px #08070266",
+        "purpose": "Layer prints on the dark shelf."
+      },
+      {
+        "name": "empty",
+        "value": "0 14px 35px #4433222e",
+        "purpose": "Separate the fan of prints in an empty library."
+      },
+      {
+        "name": "proof",
+        "value": "0 22px 80px #50351924",
+        "purpose": "Raise the sample prompt and photograph above paper."
+      },
+      {
+        "name": "tour",
+        "value": "0 15px 52px #170c053b",
+        "purpose": "Separate tour instructions from the active workspace."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22,.8,.22,1)",
+        "purpose": "Shared control, print and caption easing."
+      },
+      {
+        "name": "lenis",
+        "value": "1.06s",
+        "purpose": "Smooth scrolling in the introduction only."
+      },
+      {
+        "name": "chapter",
+        "value": "1.25s",
+        "purpose": "Navigate between introduction chapters."
+      },
+      {
+        "name": "print",
+        "value": "0.74s",
+        "purpose": "Rotate and scale the shelf around a new selection."
+      },
+      {
+        "name": "settle",
+        "value": "0.38s",
+        "purpose": "Move records, the editor and the naming form up by 10px."
+      },
+      {
+        "name": "cover",
+        "value": "0.55s",
+        "purpose": "Scale hovered cover images to 1.05."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "gallery-three",
+        "value": "1180px"
+      },
+      {
+        "name": "directory-drawer",
+        "value": "940px"
+      },
+      {
+        "name": "workflow-stack",
+        "value": "820px"
+      },
+      {
+        "name": "studio-stack",
+        "value": "720px"
+      },
+      {
+        "name": "compact-intro",
+        "value": "680px"
+      },
+      {
+        "name": "single-column",
+        "value": "530px"
+      },
+      {
+        "name": "compact-masthead",
+        "value": "392px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Open workspace",
+      "kind": "button",
+      "refersTo": "button-entry",
+      "description": "Keep entry available over the opening image.",
+      "html": "<button type=\"button\" class=\"ds-entry\">Open workspace <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button>",
+      "css": ".ds-entry{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));background:#fffaf1;color:var(--night,#181714);gap:22px;padding:0 19px 0 23px;border-radius:50px;min-height:48px;font-weight:620;font-size:.92rem;} .ds-entry:hover:not(:disabled){background:#ffe1c7} .ds-entry:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-entry:active:not(:disabled){scale:.97} .ds-entry:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-entry,.ds-entry svg{transition:none}}.ds-entry:focus-visible{outline-color:currentColor}.ds-entry:hover svg{translate:3px -3px}@media(prefers-reduced-motion:no-preference){.ds-entry svg{transition:translate .35s var(--ease,cubic-bezier(.22,.8,.22,1))}}"
+    },
+    {
+      "name": "Create project",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lead the empty library with the first action.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Create project <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));background:var(--red,#b63312);color:#fff;padding-inline:18px;font-weight:610;} .ds-primary:hover:not(:disabled){background:#90280f} .ds-primary:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-primary:active:not(:disabled){scale:.97} .ds-primary:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-primary,.ds-primary svg{transition:none}}"
+    },
+    {
+      "name": "Create note",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline alternate creation formats.",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"></path><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"></path><path d=\"M10 9H8\"></path><path d=\"M16 13H8\"></path><path d=\"M16 17H8\"></path></svg> Note</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));border:1px solid var(--line,#d6d1c7);} .ds-secondary:hover:not(:disabled){background:var(--ash,#eae6dc)} .ds-secondary:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-secondary:active:not(:disabled){scale:.97} .ds-secondary:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-secondary,.ds-secondary svg{transition:none}}"
+    },
+    {
+      "name": "Guided tour",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Leave the optional tour unfilled.",
+      "html": "<button type=\"button\" class=\"ds-quiet\">Take guided tour</button>",
+      "css": ".ds-quiet{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));} .ds-quiet:hover:not(:disabled){background:var(--ash,#eae6dc)} .ds-quiet:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-quiet:active:not(:disabled){scale:.97} .ds-quiet:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-quiet,.ds-quiet svg{transition:none}}"
+    },
+    {
+      "name": "Delete",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Use red text with a light hover fill for destructive actions.",
+      "html": "<button type=\"button\" class=\"ds-danger\">Delete</button>",
+      "css": ".ds-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));border:1px solid var(--line,#d6d1c7);color:#a22915;font-size:.85rem;} .ds-danger:hover:not(:disabled){background:#f8ddd3} .ds-danger:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-danger:active:not(:disabled){scale:.97} .ds-danger:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-danger,.ds-danger svg{transition:none}}"
+    },
+    {
+      "name": "Project name",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Enter a name in the project dialog.",
+      "html": "<input class=\"ds-field\" aria-label=\"Project name\" placeholder=\"Project name\">",
+      "css": ".ds-field{font:440 1rem/1.5 'DM Sans',sans-serif;border:1px solid var(--line,#d6d1c7);color:var(--ink,#201e1b);border-radius:8px;background:#fffefa;padding:10px 12px;caret-color:var(--red,#b63312)}.ds-field::placeholder{color:var(--muted,#6b655d);opacity:1}.ds-field:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;}"
+    },
+    {
+      "name": "Library search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Center search in the studio masthead.",
+      "html": "<div class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"></path><circle cx=\"11\" cy=\"11\" r=\"8\"></circle></svg><input aria-label=\"Global search\" placeholder=\"Search your library\"><kbd>Ctrl K</kbd></div>",
+      "css": ".ds-search{display:flex;align-items:center;gap:6px;border-radius:8px;background:#34322c;padding:0 12px;color:#d1cec3}.ds-search:focus-within{outline:2px solid #ef9b77}.ds-search input{min-width:0;flex:1;padding:0 4px;height:44px;background:transparent;border:0;outline:0;color:#fff;caret-color:#fff;font:440 .94rem/1.5 'DM Sans',sans-serif}.ds-search input::placeholder{color:#cdc8bc;opacity:1}.ds-search kbd{font:500 .72rem var(--mono,'IBM Plex Mono',monospace);padding:3px 6px;border:1px solid #747068;border-radius:4px}.ds-search input:not(:placeholder-shown)+kbd{display:none}"
+    },
+    {
+      "name": "Library directory",
+      "kind": "nav",
+      "refersTo": "directory-current",
+      "description": "Mark the current location and show its item count.",
+      "html": "<nav class=\"ds-directory\" aria-label=\"Library\"><button type=\"button\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"></rect><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"></path><path d=\"M10 12h4\"></path></svg> All items <small>3</small></button><button type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"></path></svg> Field studies <small>3</small></button></nav>",
+      "css": ".ds-directory button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));padding:0 12px;} .ds-directory button:hover:not(:disabled){background:var(--ash,#eae6dc)} .ds-directory button:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-directory button:active:not(:disabled){scale:.97} .ds-directory button:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-directory button,.ds-directory button svg{transition:none}}.ds-directory{display:flex;gap:4px;flex-wrap:wrap;background:var(--paper,#f7f5ef);padding:9px 0;border-bottom:1px solid var(--line,#d6d1c7)}.ds-directory [aria-current]{background:var(--ash,#eae6dc);color:var(--red,#b63312)}.ds-directory small{color:var(--muted,#6b655d);font:500 .72rem var(--mono,'IBM Plex Mono',monospace)}"
+    },
+    {
+      "name": "Record tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Display a saved tag beside the date.",
+      "html": "<span class=\"ds-tag\">night</span>",
+      "css": ".ds-tag{display:inline-block;font:460 .77rem/1.2 'DM Sans',sans-serif;padding:5px 8px;background:var(--ash,#eae6dc);color:#564b40;border-radius:4px}"
+    },
+    {
+      "name": "Prompt record",
+      "kind": "card",
+      "refersTo": "prompt-cover",
+      "description": "Show a short excerpt above the project and title.",
+      "html": "<button type=\"button\" class=\"ds-record\"><span class=\"ds-cover\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg><span>A narrow street just after rain. Indigo light pools around the lanterns, with a single bright umbrella in the distance.</span></span><span class=\"ds-info\"><span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"></path><path d=\"M20 2v4\"></path><path d=\"M22 4h-4\"></path><circle cx=\"4\" cy=\"20\" r=\"2\"></circle></svg> Prompt &nbsp;/&nbsp; Field studies</span><strong>Blue hour, Kyoto</strong></span><span class=\"ds-meta\"><span>night</span><time>1 Jan</time></span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></button>",
+      "css": ".ds-record{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:8px;font:570 .9rem/1.2 'DM Sans',sans-serif;color:var(--ink,#201e1b);background:transparent;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .18s var(--ease,cubic-bezier(.22,.8,.22,1));position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:14px;width:min(100%,310px);padding:0;border-radius:0;font-weight:460;text-align:left;} .ds-record:hover:not(:disabled){background:transparent} .ds-record:focus-visible{outline:3px solid var(--red,#b63312);outline-offset:3px;} .ds-record:active:not(:disabled){scale:.97} .ds-record:disabled{opacity:.48;cursor:not-allowed} @media(prefers-reduced-motion:reduce){.ds-record,.ds-record svg{transition:none}}.ds-record:active:not(:disabled){scale:.99}.ds-cover{display:flex;flex-direction:column;gap:18px;justify-content:space-between;aspect-ratio:1.38;box-sizing:border-box;background:#964128;color:#fff6e9;padding:24px;border-radius:10px}.ds-cover span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:1.25rem;letter-spacing:-.025em;font-weight:500}.ds-info{display:grid;gap:6px;padding-right:28px}.ds-info span{font-size:.82rem;color:var(--muted,#6b655d)}.ds-info svg{vertical-align:-2px}.ds-info strong{font-size:1.14rem;font-weight:610;letter-spacing:-.023em}.ds-meta{display:flex;justify-content:space-between;align-items:center;font-size:.77rem}.ds-meta span{padding:5px 8px;background:var(--ash,#eae6dc);color:#564b40;border-radius:4px}.ds-meta time{font:500 .72rem var(--mono,'IBM Plex Mono',monospace);color:var(--muted,#6b655d)}.ds-record>svg{position:absolute;right:1px;bottom:42px}.ds-record:hover>svg{translate:1px -2px;color:var(--red,#b63312)}@media(prefers-reduced-motion:no-preference){.ds-record>svg{transition:translate .24s var(--ease,cubic-bezier(.22,.8,.22,1))}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Film festival programme",
+    "overview": "A single photograph introduces the library. As the frame pulls back, the same ridge becomes a print you can browse and a reference for three versions of a prompt.\n\nThe studio keeps the dark masthead and opens up the paper below it. Covers carry the strongest colors. Titles, tags and dates sit directly on the page so the eye can scan across a row.",
+    "keyCharacteristics": [
+      "One photograph connects the opening, print shelf and prompt example.",
+      "Warm paper holds the work. Dark surfaces frame navigation and search.",
+      "Closely spaced headings pair with small monospaced counters."
+    ],
+    "rules": [
+      {
+        "name": "The Selection Rule",
+        "body": "Pair color with a visible cue. Underline the current chapter, fill the current directory button and check selected records.",
+        "section": "colors"
+      },
+      {
+        "name": "The Counter Rule",
+        "body": "Use IBM Plex Mono for chapter numbers, counts, dates, shortcuts and compact status labels. Keep navigation and actions in DM Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Library Rule",
+        "body": "Keep saved records flat on paper. Separate rows with fine lines and gallery items with space. Show selection with an inset outline on the cover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the selected print face-on and its position visible.",
+      "Do preserve direct workspace entry and keyboard access when motion is reduced."
+    ],
+    "donts": [
+      "Don't put introductory artwork into saved records.",
+      "Don't apply smooth scrolling to the studio or add shadows to gallery records."
+    ]
+  }
+}
