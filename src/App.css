@@ -46,6 +46,11 @@
 .group-label::before { content: ""; height: 17px; width: 1px; background: var(--line); position: absolute; left: 0 }
 .group-label h2 { font-size: .84rem; color: var(--muted); font-weight: 550; letter-spacing: .005em }
 #directory .group-label button { min-width: 44px; padding: 0 }
+.storage-status { margin-left: auto; padding-left: 16px; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); flex-shrink: 0; font-size: .71rem; text-transform: none; letter-spacing: .01em }
+.storage-meter { width: 56px; height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; display: inline-block; flex-shrink: 0 }
+.storage-meter > span { display: block; height: 100%; background: var(--ink); border-radius: 99px }
+.storage-status.warn { color: var(--red) }
+.storage-status.warn .storage-meter > span { background: var(--red) }
 .library { padding: 44px var(--edge) 7vh }
 .library-title { margin-bottom: 28px; flex-wrap: wrap; gap: 20px }
 .library-title > div:first-child { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px }
@@ -199,6 +204,7 @@ time { font: 500 .72rem var(--mono); white-space: nowrap }
   #directory button { justify-content: flex-start; max-width: 100% }
   #directory .group-label button { justify-content: center }
   #directory small { margin-left: auto }
+  .storage-status { margin: auto 0 0; padding: 14px 12px 0; border-top: 1px solid var(--line); width: 100% }
   .gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 16px }
   .list .item-select { grid-template-columns: 60px minmax(0,1fr) auto; gap: 12px }
   .list .cover { width: 60px; height: 58px }

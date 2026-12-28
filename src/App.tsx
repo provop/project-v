@@ -87,6 +87,13 @@ function protectedIdsOf(stack: readonly UndoEntry[], extra?: Workspace): Set<str
   return ids
 }
 
+function formatBytes(bytes: number) {
+  if (bytes >= 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  if (bytes >= 1024) return `${Math.round(bytes / 1024)} KB`
+  return `${bytes} B`
+}
+
 function download(name: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }))
   const link = document.createElement('a')
@@ -132,6 +139,9 @@ function App() {
   const [agentLog, setAgentLog] = useState<AgentLogEntry[]>([])
   const [undoStack, setUndoStack] = useState<UndoEntry[]>([])
   const [highlightedIds, setHighlightedIds] = useState<Set<string>>(new Set())
+  const [storageEstimate, setStorageEstimate] = useState<{ usage: number; quota?: number } | null>(
+    null,
+  )
   const workspaceStart = useRef<HTMLElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const mobileMenu = useRef<HTMLButtonElement>(null)
@@ -222,6 +232,24 @@ function App() {
       active = false
     }
   }, [])
+
+  useEffect(() => {
+    if (!loaded || !navigator.storage?.estimate) return
+    let active = true
+    navigator.storage
+      .estimate()
+      .then((estimate) => {
+        if (!active || typeof estimate.usage !== 'number') return
+        setStorageEstimate({
+          usage: estimate.usage,
+          quota: typeof estimate.quota === 'number' && estimate.quota > 0 ? estimate.quota : undefined,
+        })
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [loaded, workspace])
 
   useEffect(() => {
     function shortcuts(event: globalThis.KeyboardEvent) {
@@ -1135,6 +1163,11 @@ function App() {
           : null
       : null
 
+  const storageRatio =
+    storageEstimate?.quota && storageEstimate.quota > 0
+      ? Math.min(1, storageEstimate.usage / storageEstimate.quota)
+      : null
+
   return (
     <>
       {showOpening && <Introduction enter={enterWorkspace} />}
@@ -1279,6 +1312,22 @@ function App() {
               ))}
             </section>
           ))}
+          {storageEstimate && (
+            <div
+              className={'storage-status mono' + (storageRatio !== null && storageRatio >= 0.8 ? ' warn' : '')}
+              title="Estimated browser storage used on this device"
+            >
+              {storageRatio !== null && (
+                <span className="storage-meter" aria-hidden="true">
+                  <span style={{ width: `${Math.max(2, Math.round(storageRatio * 100))}%` }} />
+                </span>
+              )}
+              <span>
+                {formatBytes(storageEstimate.usage)}
+                {storageEstimate.quota ? ` / ${formatBytes(storageEstimate.quota)}` : ' used'}
+              </span>
+            </div>
+          )}
         </nav>
         {nameForm && (
           <dialog
