@@ -1,13 +1,15 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import Mark from './Mark'
+import { Magnetic, TiltCard } from './motion'
 import './Opening.css'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const studies = ['Night tide', 'Still life', 'Last light', 'Open sky', 'In motion']
 const takes = [
@@ -78,16 +80,20 @@ function PrintShelf() {
         })}
       </div>
       <div className="print-controls">
-        <button aria-label="Previous reference" onClick={() => step(-1)}>
-          <ArrowLeft />
-        </button>
+        <Magnetic>
+          <button aria-label="Previous reference" onClick={() => step(-1)}>
+            <ArrowLeft />
+          </button>
+        </Magnetic>
         <div aria-live="polite" key={selected}>
           <span className="mono">0{selected + 1} / 05</span>
           {studies[selected]}
         </div>
-        <button aria-label="Next reference" onClick={() => step(1)}>
-          <ArrowRight />
-        </button>
+        <Magnetic>
+          <button aria-label="Next reference" onClick={() => step(1)}>
+            <ArrowRight />
+          </button>
+        </Magnetic>
       </div>
     </section>
   )
@@ -98,7 +104,7 @@ function VersionStudy({ enter }: { enter: () => void }) {
   const [copy, setCopy] = useState('')
   return (
     <section className="workflow">
-      <div className="proof">
+      <TiltCard className="proof" maxTilt={5}>
         <div className="proof-image" role="img" aria-label="An explorer at sunset" />
         <div className="proof-copy">
           <div className="proof-tools">
@@ -136,7 +142,7 @@ function VersionStudy({ enter }: { enter: () => void }) {
             ))}
           </div>
         </div>
-      </div>
+      </TiltCard>
       <div className="workflow-story">
         <h2>
           Keep every <br />
@@ -147,9 +153,11 @@ function VersionStudy({ enter }: { enter: () => void }) {
           and export them as a Markdown context pack.
         </p>
         <p>Everything stays in this browser, even when you work offline.</p>
-        <button className="enter" onClick={enter}>
-          Start creating <ArrowUpRight size={19} />
-        </button>
+        <Magnetic>
+          <button className="enter" onClick={enter}>
+            Start creating <ArrowUpRight size={19} />
+          </button>
+        </Magnetic>
       </div>
     </section>
   )
@@ -173,136 +181,160 @@ export default function Introduction({ enter }: { enter: () => void }) {
     else window.scrollTo(0, y)
   }
 
-  useLayoutEffect(() => {
-    const root = intro.current!
-    const film = root.querySelector<HTMLElement>('.cinema')!
-    const stage = root.querySelector<HTMLElement>('.projection')!
-    const shelf = root.querySelector<HTMLElement>('.showcase')!
-    const scene = root.querySelector<HTMLElement>('.title-scene')!
-    const mm = gsap.matchMedia()
+  useGSAP(
+    () => {
+      const root = intro.current!
+      const film = root.querySelector<HTMLElement>('.cinema')!
+      const stage = root.querySelector<HTMLElement>('.projection')!
+      const shelf = root.querySelector<HTMLElement>('.showcase')!
+      const scene = root.querySelector<HTMLElement>('.title-scene')!
+      const mm = gsap.matchMedia()
 
-    const updateChapter = () => {
-      const y = window.scrollY + shelf.offsetHeight * 0.45
-      setChapter(y >= film.offsetHeight ? 2 : y >= film.offsetHeight - shelf.offsetHeight ? 1 : 0)
-    }
-    window.addEventListener('scroll', updateChapter, { passive: true })
-    updateChapter()
-    mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const smooth = new Lenis({
-          autoRaf: false,
-          duration: 1.06,
-          respectReducedMotion: true,
-          prevent: (el) => el.closest('.studio') !== null,
-        })
-        lenis.current = smooth
-        const tick = (time: number) => smooth.raf(time * 1000)
-        const off = smooth.on('scroll', ScrollTrigger.update)
-        gsap.ticker.add(tick)
+      const updateChapter = () => {
+        const y = window.scrollY + shelf.offsetHeight * 0.45
+        setChapter(y >= film.offsetHeight ? 2 : y >= film.offsetHeight - shelf.offsetHeight ? 1 : 0)
+      }
+      window.addEventListener('scroll', updateChapter, { passive: true })
+      updateChapter()
+      mm.add(
+        '(prefers-reduced-motion: no-preference)',
+        () => {
+          let active = true
+          const smooth = new Lenis({
+            autoRaf: false,
+            duration: 1.06,
+            respectReducedMotion: true,
+            prevent: (el) => el.closest('.studio') !== null,
+          })
+          lenis.current = smooth
+          const tick = (time: number) => smooth.raf(time * 1000)
+          const off = smooth.on('scroll', ScrollTrigger.update)
+          gsap.ticker.add(tick)
+          gsap.ticker.lagSmoothing(0)
+          document.fonts?.ready.then(() => {
+            if (active) ScrollTrigger.refresh()
+          })
 
-        gsap.from('.title-line', {
-          yPercent: 105,
-          duration: 1.1,
-          ease: 'power4.out',
-          stagger: 0.065,
-          clearProps: 'transform',
-        })
-        gsap.from('.ridge img', {
-          scale: 1.1,
-          duration: 1.6,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        })
-        const aperture = () => {
-          const print = root.querySelector<HTMLElement>('.print')!
-          return (
-            'inset(' +
-            (stage.clientHeight - print.offsetHeight) / 2 +
-            'px ' +
-            (stage.clientWidth - print.offsetWidth) / 2 +
-            'px round 5px)'
-          )
-        }
-        // Both layers must already be hidden when the landscape first uncovers them.
-        gsap.set('.showcase-title, .print-controls', { autoAlpha: 0, y: 35 })
-        const pullback = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: film,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              shelf.inert = self.progress < 0.78
-              scene.inert = self.progress > 0.32
+          gsap.from('.title-line', {
+            yPercent: 105,
+            filter: 'blur(8px)',
+            duration: 1.1,
+            ease: 'power4.out',
+            stagger: 0.065,
+            clearProps: 'transform,filter',
+          })
+          gsap.from('.ridge img', {
+            scale: 1.1,
+            duration: 1.6,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          })
+          gsap.to('.intro-progress', {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: true,
             },
-          },
-        })
-        shelf.inert = true
-        pullback
-          .to('.title-block h1', { yPercent: -32, scale: 1.13, autoAlpha: 0, duration: 0.34 }, 0)
-          .to('.cinema-footer', { y: 35, autoAlpha: 0, duration: 0.21 }, 0)
-          .to('.ridge', { clipPath: aperture, duration: 0.72, ease: 'power2.inOut' }, 0.03)
-          .to(
-            '.landscape',
-            {
-              scale: () => root.querySelector<HTMLElement>('.print')!.offsetHeight / stage.clientHeight,
-              duration: 0.69,
-              ease: 'power2.inOut',
+          })
+          const aperture = () => {
+            const print = root.querySelector<HTMLElement>('.print')!
+            return (
+              'inset(' +
+              (stage.clientHeight - print.offsetHeight) / 2 +
+              'px ' +
+              (stage.clientWidth - print.offsetWidth) / 2 +
+              'px round 5px)'
+            )
+          }
+          // Both layers must already be hidden when the landscape first uncovers them.
+          gsap.set('.showcase-title, .print-controls', { autoAlpha: 0, y: 35 })
+          const pullback = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: film,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: true,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                shelf.inert = self.progress < 0.78
+                scene.inert = self.progress > 0.32
+              },
             },
-            0.06,
-          )
-          .from('.shelf', { scale: 0.45, duration: 0.56, ease: 'power3.out' }, 0.34)
-          .to(
-            '.showcase-title, .print-controls',
-            { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.06 },
-            0.56,
-          )
-          .to('.ridge', { autoAlpha: 0, duration: 0.09 }, 0.74)
-          .to({}, { duration: 0.13 })
-        gsap.from('.proof', {
-          yPercent: 12,
-          rotation: -6,
-          scrollTrigger: {
-            trigger: '.workflow',
-            start: 'top bottom',
-            end: 'center center',
-            scrub: true,
-          },
-        })
-        gsap.from('.workflow-story > *', {
-          y: 38,
-          autoAlpha: 0,
-          stagger: 0.08,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '.workflow', start: 'top 72%' },
-        })
-        return () => {
-          shelf.inert = scene.inert = false
-          gsap.ticker.remove(tick)
-          off()
-          smooth.destroy()
-          lenis.current = null
-        }
-      },
-      root,
-    )
-    return () => {
-      mm.revert()
-      window.removeEventListener('scroll', updateChapter)
-    }
-  }, [])
+          })
+          shelf.inert = true
+          pullback
+            .to('.title-block h1', { yPercent: -32, scale: 1.13, autoAlpha: 0, duration: 0.34 }, 0)
+            .to('.cinema-footer', { y: 35, autoAlpha: 0, duration: 0.21 }, 0)
+            .fromTo('.rule', { '--rule-progress': 0.35 }, { '--rule-progress': 1, duration: 0.21 }, 0)
+            .to('.ridge', { clipPath: aperture, duration: 0.72, ease: 'power2.inOut' }, 0.03)
+            .to(
+              '.landscape',
+              {
+                scale: () => root.querySelector<HTMLElement>('.print')!.offsetHeight / stage.clientHeight,
+                duration: 0.69,
+                ease: 'power2.inOut',
+              },
+              0.06,
+            )
+            .from('.shelf', { scale: 0.45, duration: 0.56, ease: 'power3.out' }, 0.34)
+            .to(
+              '.showcase-title, .print-controls',
+              { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.06 },
+              0.56,
+            )
+            .to('.ridge', { autoAlpha: 0, duration: 0.09 }, 0.74)
+            .to({}, { duration: 0.13 })
+          gsap.from('.proof', {
+            yPercent: 12,
+            rotation: -6,
+            scrollTrigger: {
+              trigger: '.workflow',
+              start: 'top bottom',
+              end: 'center center',
+              scrub: true,
+            },
+          })
+          gsap.from('.workflow-story > *', {
+            y: 38,
+            autoAlpha: 0,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '.workflow', start: 'top 72%' },
+          })
+          return () => {
+            active = false
+            shelf.inert = scene.inert = false
+            gsap.ticker.lagSmoothing(500, 33)
+            gsap.ticker.remove(tick)
+            off()
+            smooth.destroy()
+            lenis.current = null
+          }
+        },
+        root,
+      )
+      return () => {
+        mm.revert()
+        window.removeEventListener('scroll', updateChapter)
+      }
+    },
+    { scope: intro },
+  )
 
   return (
     <div className="introduction" ref={intro}>
       <header className={'intro-head' + (chapter === 2 ? ' light' : '')}>
         <Mark />
-        <button className="enter" onClick={enter}>
-          Open workspace <ArrowUpRight size={19} />
-        </button>
+        <Magnetic>
+          <button className="enter" onClick={enter}>
+            Open workspace <ArrowUpRight size={19} />
+          </button>
+        </Magnetic>
         <nav aria-label="Introduction">
           {['Overview', 'Library', 'Workflow'].map((label, i) => (
             <button
@@ -314,6 +346,7 @@ export default function Introduction({ enter }: { enter: () => void }) {
             </button>
           ))}
         </nav>
+        <span className="intro-progress" aria-hidden="true" />
       </header>
       <section className="cinema" aria-label="Project V introduction">
         <div className="projection">
@@ -335,12 +368,14 @@ export default function Introduction({ enter }: { enter: () => void }) {
                 Scroll to explore
               </button>
               <div className="chapters">
-                <span className="mono">01</span>
-                <span className="rule" />
+                <span className="mono">{`0${chapter + 1}`}</span>
+                <span className="rule" aria-hidden="true" />
                 <span className="mono">03</span>
-                <button aria-label="Next chapter" onClick={() => jump(1)}>
-                  <ArrowRight size={20} />
-                </button>
+                <Magnetic>
+                  <button aria-label="Next chapter" onClick={() => jump(1)}>
+                    <ArrowRight size={20} />
+                  </button>
+                </Magnetic>
               </div>
             </div>
           </div>
