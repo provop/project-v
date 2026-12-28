@@ -263,6 +263,10 @@ test('creates, edits, restores and reloads a prompt offline', async ({
     await navigator.serviceWorker.ready
   })
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  // Cloudflare redirects /index.html to /, so sw.js must never cache or serve a redirected shell.
+  const swText = await page.evaluate(async () => (await fetch('/sw.js')).text())
+  expect(swText).not.toContain('"./index.html"')
+  expect(swText).toContain('!cached.redirected')
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('button', { name: 'Open workspace' })).toHaveCount(0)
