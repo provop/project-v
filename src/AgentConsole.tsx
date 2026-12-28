@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { useGSAP } from '@gsap/react'
 import {
   Bot,
   Check,
@@ -12,7 +14,10 @@ import {
 import { AGENT_MODES } from './agent/policy'
 import type { AgentMode } from './agent/policy'
 import type { PreparedAgentCall } from './agent/tools'
+import { useSpotlightDelegation } from './motion'
 import './AgentConsole.css'
+
+gsap.registerPlugin(useGSAP)
 
 export interface PendingAgentAction {
   id: string
@@ -77,8 +82,63 @@ export default function AgentConsole({
   onClearLog,
   onClose,
 }: AgentConsoleProps) {
+  const panelRef = useRef<HTMLElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const activeMode = AGENT_MODES.find((entry) => entry.id === mode) ?? AGENT_MODES[2]
+
+  useSpotlightDelegation(bodyRef, '.agent-pending-card')
+
+  useGSAP(
+    () => {
+      const panel = panelRef.current
+      if (
+        !panel ||
+        typeof window.matchMedia !== 'function' ||
+        !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      ) {
+        return
+      }
+
+      gsap
+        .timeline({ defaults: { ease: 'power3.out' } })
+        .fromTo(
+          panel,
+          { x: 28, autoAlpha: 0.92 },
+          {
+            x: 0,
+            autoAlpha: 1,
+            duration: 0.32,
+            clearProps: 'transform,opacity,visibility',
+          },
+        )
+        .fromTo(
+          '.agent-section',
+          { y: 10, autoAlpha: 0.01 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.28,
+            stagger: 0.045,
+            clearProps: 'transform,opacity,visibility',
+          },
+          '-=0.22',
+        )
+        .fromTo(
+          '.agent-playground button',
+          { y: 6, autoAlpha: 0.01 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.24,
+            stagger: 0.035,
+            clearProps: 'transform,opacity,visibility',
+          },
+          '-=0.2',
+        )
+    },
+    { scope: panelRef },
+  )
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
@@ -87,6 +147,7 @@ export default function AgentConsole({
   return (
     <aside
       id="agent-console"
+      ref={panelRef}
       className="agent-console"
       role="dialog"
       aria-modal="false"
@@ -95,6 +156,7 @@ export default function AgentConsole({
       <header className="agent-header">
         <div>
           <span className="agent-eyebrow mono">
+            <span className="agent-status-dot" aria-hidden="true" />
             <Bot size={14} aria-hidden="true" /> WebMCP {webMcpAvailable ? 'ready' : 'bridge ready'}
           </span>
           <h2 id="agent-console-title" ref={heading} tabIndex={-1}>
@@ -106,7 +168,7 @@ export default function AgentConsole({
         </button>
       </header>
 
-      <div className="agent-body">
+      <div className="agent-body" ref={bodyRef}>
         <section className="agent-section">
           <label htmlFor="agent-mode-select">
             Permission mode
@@ -170,7 +232,10 @@ export default function AgentConsole({
                 const { prepared } = entry
                 const destructive = prepared.tool.kind === 'destructive'
                 return (
-                  <li key={entry.id} className={'agent-pending-card' + (destructive ? ' destructive' : '')}>
+                  <li
+                    key={entry.id}
+                    className={'agent-pending-card spotlight-card' + (destructive ? ' destructive' : '')}
+                  >
                     <div className="agent-card-meta">
                       <span className="mono">{prepared.tool.name}</span>
                       {destructive && <span className="agent-pill danger">Delete</span>}
