@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode } from 'react'
+import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode, RefObject } from 'react'
 import { gsap } from 'gsap'
+import { Flip } from 'gsap/Flip'
 import { useGSAP } from '@gsap/react'
 import { FilmGrain, Magnetic, TiltCard, useSpotlightDelegation } from './motion'
 import Introduction from './Introduction'
@@ -71,6 +72,8 @@ import { prepareVideo } from './video'
 import { hasSeenTour, markTourSeen, tourSteps } from './tour'
 import './App.css'
 
+gsap.registerPlugin(Flip)
+
 const repository = createRepository()
 const MAX_UNDO = 10
 const MAX_LOG = 40
@@ -113,16 +116,48 @@ function requireCurrentItem(data: Workspace, snapshot: Item) {
     throw new Error('This item changed in another tab. Reload it before saving.')
 }
 
+function useSlidingPill(
+  containerRef: RefObject<HTMLElement | null>,
+  activeSelector: string,
+  deps: readonly unknown[],
+) {
+  useLayoutEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    const measure = () => {
+      const active = container.querySelector<HTMLElement>(activeSelector)
+      if (!active || active.offsetWidth === 0) {
+        container.style.setProperty('--pill-o', '0')
+        return
+      }
+      container.style.setProperty('--pill-x', `${active.offsetLeft}px`)
+      container.style.setProperty('--pill-y', `${active.offsetTop}px`)
+      container.style.setProperty('--pill-w', `${active.offsetWidth}px`)
+      container.style.setProperty('--pill-h', `${active.offsetHeight}px`)
+      container.style.setProperty('--pill-o', '1')
+    }
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    observer.observe(container)
+    const active = container.querySelector<HTMLElement>(activeSelector)
+    if (active) observer.observe(active)
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+}
+
 // Mounts with the library list so useSpotlightDelegation always sees a non-null ref
 // after initial load and after closing the editor (without touching src/motion.tsx).
 function SpotlightList({
+  listRef,
   className,
   children,
 }: {
+  listRef: RefObject<HTMLDivElement | null>
   className: string
   children: ReactNode
 }) {
-  const listRef = useRef<HTMLDivElement>(null)
   useSpotlightDelegation(listRef, '.spotlight-card')
 
   function listKeyboard(event: KeyboardEvent<HTMLDivElement>) {
@@ -183,6 +218,10 @@ function App() {
   const editorHeading = useRef<HTMLDivElement>(null)
   const editorTitle = useRef<HTMLTextAreaElement>(null)
   const editorSnapshot = useRef<Item | null>(null)
+  const directoryRef = useRef<HTMLElement>(null)
+  const viewSwitchRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const flipStateRef = useRef<Flip.FlipState | null>(null)
   const highlightTimer = useRef<number | null>(null)
   const undoStackRef = useRef<UndoEntry[]>([])
   const draftId = draft?.id
@@ -784,7 +823,41 @@ function App() {
   const selectedItems = selecting ? visibleItems.filter((item) => selectedIds.has(item.id)) : []
   const effectiveLayout = collection ? 'list' : layout
   const draftOpen = Boolean(draftId)
-  const listKey = `${view.type}:${view.id ?? ''}:${typeFilter}:${tagFilter}:${sortOrder}:${effectiveLayout}`
+  const filterKey = `${view.type}:${view.id ?? ''}:${typeFilter}:${tagFilter}:${sortOrder}`
+
+  const switchLayout = (next: 'gallery' | 'list') => {
+    if (next === layout) return
+    if (
+      !showOpening &&
+      loaded &&
+      !draftOpen &&
+      listRef.current &&
+      window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    ) {
+      const records = listRef.current.querySelectorAll('.record')
+      if (records.length) flipStateRef.current = Flip.getState(records)
+    }
+    setLayout(next)
+  }
+
+  useSlidingPill(directoryRef, 'button[aria-current="page"]', [
+    loaded,
+    showOpening,
+    mobileNav,
+    view.type,
+    view.id,
+    workspace.projects,
+    workspace.collections,
+    workspace.items.length,
+  ])
+
+  useSlidingPill(viewSwitchRef, 'button[aria-pressed="true"]', [
+    loaded,
+    showOpening,
+    draftOpen,
+    collection?.id,
+    layout,
+  ])
 
   useGSAP(
     () => {
@@ -807,7 +880,25 @@ function App() {
       })
       return () => mm.revert()
     },
-    { scope: workspaceStart, dependencies: [loaded, showOpening, draftOpen, listKey], revertOnUpdate: true },
+    { scope: workspaceStart, dependencies: [loaded, showOpening, draftOpen, filterKey], revertOnUpdate: true },
+  )
+
+  useGSAP(
+    () => {
+      const state = flipStateRef.current
+      flipStateRef.current = null
+      if (!state || !loaded || showOpening || draftOpen) return
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+      Flip.from(state, {
+        duration: 0.45,
+        ease: 'power3.inOut',
+        absolute: false,
+        nested: true,
+        prune: true,
+        clearProps: 'transform',
+      })
+    },
+    { scope: workspaceStart, dependencies: [loaded, showOpening, draftOpen, effectiveLayout], revertOnUpdate: true },
   )
 
   useGSAP(
@@ -1365,7 +1456,7 @@ function App() {
         {mobileNav && (
           <button className="scrim" aria-label="Close navigation" onClick={() => setMobileNav(false)} />
         )}
-        <nav id="directory" aria-label="Library" className={mobileNav ? 'expanded' : ''}>
+        <nav ref={directoryRef} id="directory" aria-label="Library" className={mobileNav ? 'expanded' : ''}>
           <button
             aria-current={view.type === 'all' ? 'page' : undefined}
             onClick={() => navigate({ type: 'all' })}
@@ -1552,12 +1643,12 @@ function App() {
                     </select>
                   )}
                   {!collection && (
-                    <div className="view-switch" aria-label="Library layout" role="group">
+                    <div ref={viewSwitchRef} className="view-switch" aria-label="Library layout" role="group">
                       <button
                         className="icon-button"
                         aria-label="Gallery view"
                         aria-pressed={layout === 'gallery'}
-                        onClick={() => setLayout('gallery')}
+                        onClick={() => switchLayout('gallery')}
                       >
                         <LayoutGrid size={17} />
                       </button>
@@ -1565,7 +1656,7 @@ function App() {
                         className="icon-button"
                         aria-label="List view"
                         aria-pressed={layout === 'list'}
-                        onClick={() => setLayout('list')}
+                        onClick={() => switchLayout('list')}
                       >
                         <List size={18} />
                       </button>
@@ -1690,7 +1781,7 @@ function App() {
                 </div>
               </div>
             )}
-            <SpotlightList className={'item-list ' + effectiveLayout}>
+            <SpotlightList listRef={listRef} className={'item-list ' + effectiveLayout}>
               {visibleItems.map((item, index) => {
                 const Icon = formats[item.type]
                 const chosen = selectedIds?.has(item.id)
@@ -1716,9 +1807,21 @@ function App() {
                     >
                       <span className="sr-only">{selecting ? 'Select' : 'Open'}</span>
                       <span className="cover">
-                        {media ? <img src={media} alt="" loading="lazy" /> : <Icon size={23} />}
+                        {media ? (
+                          <img src={media} alt="" loading="lazy" />
+                        ) : effectiveLayout === 'list' ? (
+                          <Icon size={23} />
+                        ) : null}
+                        {effectiveLayout === 'gallery' && (
+                          <span
+                            className={'cover-badge mono' + (media ? ' on-media' : '')}
+                            aria-hidden="true"
+                          >
+                            <Icon size={12} /> {item.type}
+                          </span>
+                        )}
                         {!media && effectiveLayout === 'gallery' && (
-                          <span>{item.content || item.title}</span>
+                          <span className="cover-copy">{item.content || item.title}</span>
                         )}
                         {item.type === 'video' && (
                           <Play size={18} fill="currentColor" className="play" />
