@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import type { ChangeEvent, FormEvent, KeyboardEvent } from 'react'
+import type { ChangeEvent, FormEvent, KeyboardEvent, ReactNode } from 'react'
+import { gsap } from 'gsap'
+import { useGSAP } from '@gsap/react'
+import { FilmGrain, Magnetic, TiltCard, useSpotlightDelegation } from './motion'
 import Introduction from './Introduction'
 import Mark from './Mark'
 import {
@@ -110,6 +113,36 @@ function requireCurrentItem(data: Workspace, snapshot: Item) {
     throw new Error('This item changed in another tab. Reload it before saving.')
 }
 
+// Mounts with the library list so useSpotlightDelegation always sees a non-null ref
+// after initial load and after closing the editor (without touching src/motion.tsx).
+function SpotlightList({
+  className,
+  children,
+}: {
+  className: string
+  children: ReactNode
+}) {
+  const listRef = useRef<HTMLDivElement>(null)
+  useSpotlightDelegation(listRef, '.spotlight-card')
+
+  function listKeyboard(event: KeyboardEvent<HTMLDivElement>) {
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
+    const buttons = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>('.item-select'),
+    )
+    const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
+    if (index < 0) return
+    event.preventDefault()
+    buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus()
+  }
+
+  return (
+    <div ref={listRef} onKeyDown={listKeyboard} className={className}>
+      {children}
+    </div>
+  )
+}
+
 function App() {
   const [workspace, setWorkspace] = useState(emptyWorkspace)
   const [loaded, setLoaded] = useState(false)
@@ -147,7 +180,7 @@ function App() {
   const mobileMenu = useRef<HTMLButtonElement>(null)
   const agentButton = useRef<HTMLButtonElement>(null)
   const importInput = useRef<HTMLInputElement>(null)
-  const listRef = useRef<HTMLDivElement>(null)
+  const editorHeading = useRef<HTMLDivElement>(null)
   const editorTitle = useRef<HTMLTextAreaElement>(null)
   const editorSnapshot = useRef<Item | null>(null)
   const highlightTimer = useRef<number | null>(null)
@@ -209,6 +242,31 @@ function App() {
     if (draftId) {
       window.scrollTo(0, 0)
       editorTitle.current?.focus({ preventScroll: true })
+    }
+  }, [draftId])
+
+  useEffect(() => {
+    if (!draftId) return
+    const heading = editorHeading.current
+    if (!heading) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+      heading.style.setProperty('--editor-progress', String(ratio))
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      heading.style.removeProperty('--editor-progress')
     }
   }, [draftId])
 
@@ -725,6 +783,49 @@ function App() {
   const selecting = selectedIds !== null
   const selectedItems = selecting ? visibleItems.filter((item) => selectedIds.has(item.id)) : []
   const effectiveLayout = collection ? 'list' : layout
+  const draftOpen = Boolean(draftId)
+  const listKey = `${view.type}:${view.id ?? ''}:${typeFilter}:${tagFilter}:${sortOrder}:${effectiveLayout}`
+
+  useGSAP(
+    () => {
+      if (!loaded || showOpening || draftOpen) return
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        if (!workspaceStart.current?.querySelector('.record')) return
+        gsap.fromTo(
+          '.record',
+          { autoAlpha: 0, y: 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.36,
+            ease: 'power3.out',
+            stagger: { amount: 0.18, from: 'start' },
+            clearProps: 'transform,opacity,visibility',
+          },
+        )
+      })
+      return () => mm.revert()
+    },
+    { scope: workspaceStart, dependencies: [loaded, showOpening, draftOpen, listKey], revertOnUpdate: true },
+  )
+
+  useGSAP(
+    () => {
+      if (!loaded || !mobileNav) return
+      const mm = gsap.matchMedia()
+      mm.add('(max-width: 940px) and (prefers-reduced-motion: no-preference)', () => {
+        if (!workspaceStart.current?.querySelector('#directory.expanded')) return
+        gsap.fromTo(
+          '#directory.expanded',
+          { x: -24 },
+          { x: 0, duration: 0.28, ease: 'power3.out', clearProps: 'transform' },
+        )
+      })
+      return () => mm.revert()
+    },
+    { scope: workspaceStart, dependencies: [loaded, mobileNav], revertOnUpdate: true },
+  )
   const filtering = Boolean(query.trim() || typeFilter !== 'all' || tagFilter)
   const exportName = query.trim() ? 'Search results' : filtering ? viewName + ' - filtered' : viewName
   const clearFilters = () => {
@@ -1129,17 +1230,6 @@ function App() {
     }
   }
 
-  function listKeyboard(event: KeyboardEvent<HTMLDivElement>) {
-    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
-    const buttons = Array.from(
-      listRef.current?.querySelectorAll<HTMLButtonElement>('.item-select') ?? [],
-    )
-    const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
-    if (index < 0) return
-    event.preventDefault()
-    buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus()
-  }
-
   if (!loaded)
     return (
       <div className="loading" role="status">
@@ -1170,6 +1260,7 @@ function App() {
 
   return (
     <>
+      <FilmGrain />
       {showOpening && <Introduction enter={enterWorkspace} />}
       <main className="studio" ref={workspaceStart} tabIndex={-1}>
         <header className="masthead">
@@ -1390,11 +1481,23 @@ function App() {
                 <div className="create" data-tour="create">
                   {(Object.keys(formats) as Item['type'][]).map((type) => {
                     const Icon = formats[type]
-                    return (
-                      <button key={type} disabled={busy} onClick={() => startItem(type)}>
+                    const button = (
+                      <button
+                        key={type}
+                        className={type === 'prompt' ? 'primary' : undefined}
+                        disabled={busy}
+                        onClick={() => startItem(type)}
+                      >
                         <Icon size={17} />
                         {type[0].toUpperCase() + type.slice(1)}
                       </button>
+                    )
+                    return type === 'prompt' ? (
+                      <Magnetic key={type} strength={0.22}>
+                        {button}
+                      </Magnetic>
+                    ) : (
+                      button
                     )
                   })}
                 </div>
@@ -1587,7 +1690,7 @@ function App() {
                 </div>
               </div>
             )}
-            <div ref={listRef} onKeyDown={listKeyboard} className={'item-list ' + effectiveLayout}>
+            <SpotlightList className={'item-list ' + effectiveLayout}>
               {visibleItems.map((item, index) => {
                 const Icon = formats[item.type]
                 const chosen = selectedIds?.has(item.id)
@@ -1597,7 +1700,7 @@ function App() {
                   <div
                     key={item.id}
                     className={
-                      'record' +
+                      'record spotlight-card' +
                       (chosen ? ' chosen' : '') +
                       (highlightedIds.has(item.id) ? ' agent-updated' : '')
                     }
@@ -1669,15 +1772,17 @@ function App() {
                   </div>
                 )
               })}
-            </div>
+            </SpotlightList>
             {empty && (
               <div className={'empty' + (filtering ? ' filtered' : '')} data-tour="first-project">
                 {!filtering && (
-                  <div className="prints" aria-hidden="true">
-                    {[0, 1, 2].map((index) => (
-                      <div className={'print photo-' + index} key={index} />
-                    ))}
-                  </div>
+                  <TiltCard maxTilt={5} className="prints-tilt">
+                    <div className="prints" aria-hidden="true">
+                      {[0, 1, 2].map((index) => (
+                        <div className={'print photo-' + index} key={index} />
+                      ))}
+                    </div>
+                  </TiltCard>
                 )}
                 <div>
                   <h2>
@@ -1740,7 +1845,7 @@ function App() {
                 }
               }}
             >
-              <div className="editor-heading" data-tour="editor">
+              <div className="editor-heading" ref={editorHeading} data-tour="editor">
                 <button
                   type="button"
                   className="editor-back"
