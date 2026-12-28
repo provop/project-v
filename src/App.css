@@ -12,7 +12,7 @@
 .masthead,.library-title,.library-controls,.bulk-actions,.editor-heading {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.masthead { padding: 18px var(--edge); background: var(--night); color: #f8f5ed; display: grid; grid-template-columns: 1fr minmax(280px, 36vw) 1fr }
+.masthead { padding: 18px var(--edge); background: var(--night); color: #f8f5ed; display: grid; grid-template-columns: 1fr minmax(260px, 34vw) 1fr; gap: 24px }
 .studio .wordmark { padding: 0; justify-self: start; font-size: 1.35rem; font-weight: 650; letter-spacing: -.04em }
 .wordmark .mark { width: 35px }
 .search,.utility,.local,.filters,.manage,.create,.view-switch,.empty-actions,.editor-heading-actions,.editor-tools,.bulk-actions > div {
@@ -34,6 +34,7 @@
 .search:focus-within { outline: 2px solid #ef9b77 }
 .search input { width: 100%; padding: 0 4px; height: 44px; background: transparent; border: 0; outline: 0; color: white; font-size: .94rem; caret-color: white }
 .search input::placeholder { color: #cdc8bc }
+.search input::-webkit-search-cancel-button { display: none }
 .search kbd { flex: none; font: 500 .72rem var(--mono); padding: 3px 6px; border: 1px solid #747068; border-radius: 4px }
 #directory,#directory section,.group-label { display: flex; align-items: center; gap: 4px; flex-shrink: 0 }
 #directory { padding: 9px var(--edge); border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; scrollbar-width: thin }
@@ -174,8 +175,10 @@ time { font: 500 .72rem var(--mono); white-space: nowrap }
 .video-picker input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0 }
 .image-field :is(video,img) { width: 100%; max-height: 60svh; object-fit: contain; background: var(--night); margin-top: 20px; border-radius: 8px }
 .clip-download { display: inline-flex; align-items: center; gap: 8px; color: var(--red); font-size: .9rem; margin-top: 10px }
-@media (max-width: 1180px) {
+@media (max-width: 1400px) {
   .local { display: none }
+}
+@media (max-width: 1180px) {
   .gallery { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .library-title h1 { font-size: 3rem }
 }

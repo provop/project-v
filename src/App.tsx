@@ -1157,6 +1157,10 @@ function App() {
           <div className="search" data-tour="search">
             <Search size={18} aria-hidden="true" />
             <input
+              id="global-search"
+              name="query"
+              type="search"
+              autoComplete="off"
               ref={search}
               aria-label="Global search"
               placeholder="Search your library"
@@ -1224,6 +1228,8 @@ function App() {
               <Upload size={18} />
             </button>
             <input
+              id="import-backup"
+              name="backup"
               ref={importInput}
               type="file"
               accept="application/json,.json"
@@ -1287,6 +1293,8 @@ function App() {
               </label>
               <input
                 id="name"
+                name="name"
+                autoComplete="off"
                 required
                 value={nameForm.name}
                 readOnly={busy}
@@ -1347,6 +1355,8 @@ function App() {
               <div className="library-controls">
                 <div className="filters">
                   <select
+                    id="filter-type"
+                    name="type"
                     aria-label="Filter item type"
                     value={typeFilter}
                     onChange={(e) => {
@@ -1361,6 +1371,8 @@ function App() {
                     <option value="video">Videos</option>
                   </select>
                   <select
+                    id="filter-tag"
+                    name="tag"
                     aria-label="Filter tag"
                     value={tagFilter}
                     onChange={(e) => {
@@ -1375,6 +1387,8 @@ function App() {
                   </select>
                   {!orderedCollection && (
                     <select
+                      id="sort-items"
+                      name="sort"
                       aria-label="Sort items"
                       value={sortOrder}
                       onChange={(e) => setSortOrder(e.target.value as ItemSort)}
@@ -1468,6 +1482,8 @@ function App() {
                 </div>
                 <div className="bulk-destination">
                   <select
+                    id="bulk-destination"
+                    name="destination"
                     aria-label="Bulk destination"
                     value={bulkDestination}
                     disabled={busy || !selectedItems.length}
@@ -1718,6 +1734,8 @@ function App() {
                   </label>
                   <textarea
                     id="item-title"
+                    name="title"
+                    autoComplete="off"
                     ref={editorTitle}
                     required
                     readOnly={busy}
@@ -1734,6 +1752,7 @@ function App() {
                         {draft.image ? 'Replace image' : 'Choose image'}
                         <input
                           id="image-upload"
+                          name="image"
                           type="file"
                           disabled={busy}
                           accept="image/png,image/jpeg,image/gif,image/webp,image/avif"
@@ -1757,6 +1776,7 @@ function App() {
                         <span id="video-action">{draft.video ? 'Replace video' : 'Choose video'}</span>
                         <input
                           id="video-upload"
+                          name="video"
                           type="file"
                           accept="video/mp4,video/webm"
                           aria-describedby="video-action video-help"
@@ -1804,6 +1824,7 @@ function App() {
                   </label>
                   <textarea
                     id="item-content"
+                    name="content"
                     readOnly={busy}
                     rows={8}
                     placeholder={draft.type === 'prompt' ? 'Write your prompt…' : 'Add your notes…'}
@@ -1821,6 +1842,7 @@ function App() {
                   <label htmlFor="item-project">Project</label>
                   <select
                     id="item-project"
+                    name="projectId"
                     disabled={busy}
                     value={draft.projectId}
                     onChange={(e) => setDraft({ ...draft, projectId: e.target.value })}
@@ -1834,6 +1856,8 @@ function App() {
                   <label htmlFor="item-tags">Tags (comma separated)</label>
                   <input
                     id="item-tags"
+                    name="tags"
+                    autoComplete="off"
                     readOnly={busy}
                     placeholder="lighting, character"
                     value={tags}
@@ -1845,6 +1869,8 @@ function App() {
                       {workspace.collections.map((c) => (
                         <label className="checkbox-label" key={c.id}>
                           <input
+                            id={'collection-member-' + c.id}
+                            name={'collection-' + c.id}
                             type="checkbox"
                             disabled={busy}
                             checked={c.itemIds.includes(savedDraft.id)}

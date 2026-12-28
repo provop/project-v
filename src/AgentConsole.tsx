@@ -113,6 +113,7 @@ export default function AgentConsole({
           </label>
           <select
             id="agent-mode-select"
+            name="agentMode"
             value={mode}
             onChange={(event) => onModeChange(event.target.value as AgentMode)}
           >
