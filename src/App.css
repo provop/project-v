@@ -79,10 +79,10 @@
 .gallery .record {
   background: #fffefa; border: 1px solid #e2ddd2; border-radius: 14px; padding: 10px 10px 14px;
   box-shadow: 0 1px 2px #201e1b0a, 0 8px 24px #201e1b08;
-  transition: transform .28s var(--ease), border-color .24s var(--ease), box-shadow .28s var(--ease);
+  transition: translate .28s var(--ease), border-color .24s var(--ease), box-shadow .28s var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .gallery .record:hover { transform: translateY(-2px); border-color: #cbc2b3; box-shadow: 0 2px 6px #201e1b0f, 0 16px 34px #201e1b12 }
+  .gallery .record:hover { translate: 0 -2px; border-color: #cbc2b3; box-shadow: 0 2px 6px #201e1b0f, 0 16px 34px #201e1b12 }
 }
 .gallery .record.chosen { border-color: var(--red); box-shadow: 0 2px 6px #b633121c, 0 12px 28px #b6331214 }
 .studio .item-select { position: relative; padding: 0; width: 100%; text-align: left; font-weight: 460; overflow: hidden; border-radius: 0 }
@@ -250,8 +250,10 @@ time { font: 500 .72rem var(--mono); white-space: nowrap }
   .library-title > div:first-child { gap: 9px }
   .library-title h1 { font-size: 2.15rem }
   .create,.filters { width: 100% }
-  .create > button,.create > .magnetic-wrap,.manage button { flex: 1; font-size: .82rem; min-width: 0 }
-  .create button,.manage button { padding: 0 6px; gap: 5px }
+  .create { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .create > button,.create > .magnetic-wrap { width: 100%; min-width: 0 }
+  .manage button { flex: 1; min-width: 0 }
+  .create button,.create > .magnetic-wrap > button,.manage button { font-size: .82rem; padding: 0 6px; gap: 5px }
   .create > .magnetic-wrap > button { width: 100% }
   .create .primary,.create button:first-child { padding: 0 8px }
   .library-controls { gap: 8px; padding: 8px 0 }
