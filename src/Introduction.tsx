@@ -1,16 +1,41 @@
 import { useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Compass,
+  Copy,
+  GitBranch,
+  Images,
+  Sparkles,
+} from 'lucide-react'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Mark from './Mark'
 import { Magnetic, TiltCard } from './motion'
+import { MagicBento, MagnetLines, ScrollVelocity, ShowreelDock, TextPressure } from './ShowreelBits'
+import type { ShowreelDockItem } from './ShowreelBits'
 import './Opening.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+const chapters = ['Overview', 'Library', 'Workflow', 'Features'] as const
+const marqueeRows = [
+  'PROMPTS · STORYBOARDS · 1 GB VIDEO · WEBMCP AGENTS ·',
+  'VERSION HISTORY · OFFLINE-FIRST · MARKDOWN PACKS · ZERO CLOUD ·',
+]
+const dockItems: ShowreelDockItem[] = [
+  { id: 'overview', label: 'Overview', ariaLabel: 'Jump to Overview', icon: <Compass size={18} /> },
+  { id: 'library', label: 'Library', ariaLabel: 'Jump to Library', icon: <Images size={18} /> },
+  { id: 'workflow', label: 'Workflow', ariaLabel: 'Jump to Workflow', icon: <GitBranch size={18} /> },
+  { id: 'features', label: 'Features', ariaLabel: 'Jump to Features', icon: <Sparkles size={18} /> },
+  { id: 'open', label: 'Open', ariaLabel: 'Launch studio', accent: true, icon: <ArrowUpRight size={18} /> },
+]
 const studies = ['Night tide', 'Still life', 'Last light', 'Open sky', 'In motion']
 const takes = [
   'A hiker standing on a volcanic ridge at sunset.',
@@ -104,7 +129,7 @@ function VersionStudy({ enter }: { enter: () => void }) {
   const [copy, setCopy] = useState('')
   return (
     <section className="workflow">
-      <TiltCard className="proof" maxTilt={5}>
+      <TiltCard className="proof" maxTilt={9}>
         <div className="proof-image" role="img" aria-label="An explorer at sunset" />
         <div className="proof-copy">
           <div className="proof-tools">
@@ -172,13 +197,24 @@ export default function Introduction({ enter }: { enter: () => void }) {
     const root = intro.current!
     const stage = root.querySelector<HTMLElement>('.projection')!
     const film = root.querySelector<HTMLElement>('.cinema')!
+    const features = root.querySelector<HTMLElement>('.showreel-band')!
     const y = [
       0,
       film.offsetHeight - stage.querySelector<HTMLElement>('.showcase')!.offsetHeight,
       film.offsetHeight,
+      features.offsetTop,
     ][index]
     if (lenis.current) lenis.current.scrollTo(y, { duration: 1.4, easing: gsap.parseEase('sine.inOut') })
     else window.scrollTo(0, y)
+  }
+
+  function handleDockSelect(id: string) {
+    if (id === 'open') {
+      enter()
+      return
+    }
+    const index = ['overview', 'library', 'workflow', 'features'].indexOf(id)
+    if (index >= 0) jump(index)
   }
 
   useGSAP(
@@ -188,11 +224,20 @@ export default function Introduction({ enter }: { enter: () => void }) {
       const stage = root.querySelector<HTMLElement>('.projection')!
       const shelf = root.querySelector<HTMLElement>('.showcase')!
       const scene = root.querySelector<HTMLElement>('.title-scene')!
+      const features = root.querySelector<HTMLElement>('.showreel-band')!
       const mm = gsap.matchMedia()
 
       const updateChapter = () => {
         const y = window.scrollY + shelf.offsetHeight * 0.45
-        setChapter(y >= film.offsetHeight ? 2 : y >= film.offsetHeight - shelf.offsetHeight ? 1 : 0)
+        setChapter(
+          y >= features.offsetTop
+            ? 3
+            : y >= film.offsetHeight
+              ? 2
+              : y >= film.offsetHeight - shelf.offsetHeight
+                ? 1
+                : 0,
+        )
       }
       window.addEventListener('scroll', updateChapter, { passive: true })
       updateChapter()
@@ -208,20 +253,22 @@ export default function Introduction({ enter }: { enter: () => void }) {
           })
           lenis.current = smooth
           const tick = (time: number) => smooth.raf(time * 1000)
-          const off = smooth.on('scroll', ScrollTrigger.update)
+          const off = smooth.on('scroll', () => {
+            ScrollTrigger.update()
+            updateChapter()
+          })
           gsap.ticker.add(tick)
           gsap.ticker.lagSmoothing(0)
           document.fonts?.ready.then(() => {
             if (active) ScrollTrigger.refresh()
           })
 
-          gsap.from('.title-line', {
-            yPercent: 105,
-            filter: 'blur(8px)',
-            duration: 1.1,
-            ease: 'power4.out',
-            stagger: 0.065,
-            clearProps: 'transform,filter',
+          gsap.from('.hero-pill', {
+            y: 14,
+            autoAlpha: 0,
+            duration: 0.72,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
           })
           gsap.from('.ridge img', {
             scale: 1.1,
@@ -267,9 +314,9 @@ export default function Introduction({ enter }: { enter: () => void }) {
           })
           shelf.inert = true
           pullback
-            .to('.title-block h1', { yPercent: -32, scale: 1.13, autoAlpha: 0, duration: 0.34 }, 0)
+            .to('.title-motion', { yPercent: -26, scale: 1.1, autoAlpha: 0, duration: 0.34 }, 0)
             .to('.cinema-footer', { y: 35, autoAlpha: 0, duration: 0.21 }, 0)
-            .fromTo('.rule', { '--rule-progress': 0.35 }, { '--rule-progress': 1, duration: 0.21 }, 0)
+            .fromTo('.rule', { '--rule-progress': 0.25 }, { '--rule-progress': 1, duration: 0.21 }, 0)
             .to('.ridge', { clipPath: aperture, duration: 0.72, ease: 'power2.inOut' }, 0.03)
             .to(
               '.landscape',
@@ -306,6 +353,15 @@ export default function Introduction({ enter }: { enter: () => void }) {
             ease: 'power3.out',
             scrollTrigger: { trigger: '.workflow', start: 'top 72%' },
           })
+          gsap.from('.showreel-header > *', {
+            y: 26,
+            autoAlpha: 0,
+            stagger: 0.08,
+            duration: 0.68,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,visibility',
+            scrollTrigger: { trigger: '.showreel-showcase', start: 'top 80%', once: true },
+          })
           return () => {
             active = false
             shelf.inert = scene.inert = false
@@ -336,7 +392,7 @@ export default function Introduction({ enter }: { enter: () => void }) {
           </button>
         </Magnetic>
         <nav aria-label="Introduction">
-          {['Overview', 'Library', 'Workflow'].map((label, i) => (
+          {chapters.map((label, i) => (
             <button
               key={label}
               onClick={() => jump(i)}
@@ -357,9 +413,12 @@ export default function Introduction({ enter }: { enter: () => void }) {
               </div>
             </div>
             <div className="title-block">
-              <h1>
-                <span className="title-line">Project</span> <span className="title-line">V</span>
-              </h1>
+              <div className="title-motion">
+                <span className="hero-pill mono">LOCAL-FIRST · WEBMCP · 1 GB VIDEO</span>
+                <h1 aria-label="Project V">
+                  <TextPressure text="Project V" />
+                </h1>
+              </div>
             </div>
             <div className="cinema-footer">
               <p>A private workspace for your prompts, notes and visual references.</p>
@@ -370,7 +429,7 @@ export default function Introduction({ enter }: { enter: () => void }) {
               <div className="chapters">
                 <span className="mono">{`0${chapter + 1}`}</span>
                 <span className="rule" aria-hidden="true" />
-                <span className="mono">03</span>
+                <span className="mono">{`0${chapters.length}`}</span>
                 <Magnetic>
                   <button aria-label="Next chapter" onClick={() => jump(1)}>
                     <ArrowRight size={20} />
@@ -383,6 +442,26 @@ export default function Introduction({ enter }: { enter: () => void }) {
         </div>
       </section>
       <VersionStudy enter={enter} />
+      <div className="showreel-band">
+        <ScrollVelocity rows={marqueeRows} />
+        <section className="showreel-showcase" aria-labelledby="showreel-heading">
+          <MagnetLines />
+          <div className="showreel-inner">
+            <div className="showreel-header">
+              <span className="showreel-kicker mono">THE FULL LAB</span>
+              <h2 id="showreel-heading">Built like a film lab, not a cloud dashboard.</h2>
+              <p>Every tool below runs locally in this browser — no accounts, no uploads, no lock-in.</p>
+            </div>
+            <MagicBento onOpenWorkspace={enter} />
+          </div>
+        </section>
+      </div>
+      <ShowreelDock
+        className="intro-dock"
+        items={dockItems}
+        activeId={dockItems[chapter].id}
+        onSelect={handleDockSelect}
+      />
     </div>
   )
 }
