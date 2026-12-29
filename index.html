@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,6 +8,14 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f5ef" />
+    <script>
+      try {
+        if (localStorage.getItem('project-v-theme-v1') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#12110f')
+        }
+      } catch {}
+    </script>
     <link rel="apple-touch-icon" href="/film-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="description" content="Project V is a local-first creative workspace for prompts, notes, references, and reusable context." />

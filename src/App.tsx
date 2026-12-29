@@ -54,6 +54,7 @@ import {
 import type { Item, ItemSort, Workspace } from './types/workspace'
 import GuidedTour from './GuidedTour'
 import AgentConsole from './AgentConsole'
+import ThemeToggle from './ThemeToggle'
 import type { AgentLogEntry, PendingAgentAction } from './AgentConsole'
 import { decideAction, loadAgentMode, saveAgentMode } from './agent/policy'
 import type { AgentMode } from './agent/policy'
@@ -855,6 +856,7 @@ function App() {
     loaded,
     showOpening,
     draftOpen,
+    workspace.projects.length > 0,
     collection?.id,
     layout,
   ])
@@ -1423,6 +1425,7 @@ function App() {
             >
               <Clapperboard size={18} />
             </button>
+            <ThemeToggle />
             <button aria-label="Guided tour" title="Guided tour" onClick={startTour} disabled={busy}>
               <Compass size={19} />
             </button>

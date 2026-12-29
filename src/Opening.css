@@ -16,15 +16,15 @@
 }
 .intro-head.light {
   color: var(--ink);
-  background: rgba(247,245,239,.82);
-  border-bottom-color: rgba(32,30,27,.1);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border-bottom-color: var(--border-subtle);
 }
 .intro-progress {
   position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
   background: var(--flare); opacity: .82;
   transform: scaleX(0); transform-origin: left center; pointer-events: none;
 }
-.intro-head.light .intro-progress { background: var(--red) }
+.intro-head.light .intro-progress { background: var(--accent-text) }
 .intro-head .mark { width: 54px; color: inherit }
 .intro-head nav { grid-area: 1/2; display: flex; gap: clamp(20px,2.8vw,52px) }
 .intro-head nav button { min-height: 44px; position: relative; font-weight: 510; font-size: .95rem; white-space: nowrap }
@@ -33,7 +33,9 @@
   background: currentColor; transform: scaleX(0); transition: transform .3s var(--ease)
 }
 .intro-head nav button:is(:hover,[aria-current])::after { transform: scaleX(1) }
-.intro-head .magnetic-wrap { grid-column: 3; justify-self: end }
+.intro-head-actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px }
+.intro-head .theme-toggle:hover { background: rgba(255,250,241,.14) }
+.intro-head.light .theme-toggle:hover { background: var(--ash) }
 .enter {
   background: #fffaf1; color: var(--night); gap: 22px; padding: 0 19px 0 23px; border-radius: 50px;
   min-height: 48px; font-size: .92rem; font-weight: 620;
@@ -159,15 +161,15 @@
 }
 .workflow-story { flex: 0 1 470px }
 .workflow h2 { font-size: clamp(62px,min(7.6vw,13svh),130px); line-height: .92 }
-.workflow-story p { max-width: 34em; font-size: 1.13rem; line-height: 1.5; color: #504c46; margin: 1.2em 0 }
+.workflow-story p { max-width: 34em; font-size: 1.13rem; line-height: 1.5; color: var(--muted-strong); margin: 1.2em 0 }
 .workflow .magnetic-wrap { margin-top: 12px }
 .proof {
-  background: #fff; padding: 12px; border-radius: 8px;
-  border: 1px solid rgba(182,51,18,.16); flex: 0 1 500px;
+  background: var(--surface); padding: 12px; border-radius: 8px;
+  border: 1px solid var(--accent-border); flex: 0 1 500px;
   box-shadow:
     0 28px 80px rgba(80,53,25,.24),
     0 8px 24px rgba(182,51,18,.12),
-    inset 0 1px 0 rgba(255,255,255,.9);
+    inset 0 1px 0 rgba(255,255,255,.14);
   rotate: -3deg;
 }
 .proof-image { background: url(/ridge.webp) 50% 68% / cover; height: clamp(180px,34svh,430px); border-radius: 4px }
@@ -176,10 +178,10 @@
 .proof-tools button,.take-controls button { min-height: 44px; padding: 0 8px; font-size: inherit }
 .proof-copy p { min-height: 7.2em; padding: 12px 0; font-size: 1.1rem; letter-spacing: -.014em; animation: take-reveal .42s var(--ease) }
 .take-controls { border-top: 1px solid var(--line); padding-top: 6px }
-.take-controls button[aria-pressed=true],.take-controls button:hover { color: var(--red); text-decoration: underline; text-underline-offset: 5px }
+.take-controls button[aria-pressed=true],.take-controls button:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 5px }
 
 .showreel-band {
-  position: relative; background: var(--night); color: var(--paper);
+  position: relative; background: var(--night); color: #f7f5ef;
   padding-top: var(--mast);
 }
 .showreel-showcase {

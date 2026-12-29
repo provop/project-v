@@ -105,7 +105,7 @@
 }
 
 .agent-section select:hover {
-  border-color: #b7b0a3;
+  border-color: var(--line-strong);
 }
 
 .agent-hint {
@@ -144,7 +144,7 @@
 .studio .agent-quick-row button:not(:disabled):hover,
 .studio .agent-card-actions button:not(.primary):not(:disabled):hover,
 .studio .agent-bulk-review button:not(.primary):not(:disabled):hover {
-  border-color: #bdb6a8;
+  border-color: var(--line-strong);
 }
 
 .studio .agent-quick-row button {
@@ -153,13 +153,13 @@
 
 .studio .agent-playground button {
   background: var(--ash);
-  border-color: #e0dad0;
+  border-color: var(--line-soft);
   font-size: .82rem;
 }
 
 .studio .agent-playground button:not(:disabled):hover {
-  background: #e2dcd0;
-  border-color: #c9c1b2;
+  background: var(--ash-hover);
+  border-color: var(--line-strong);
 }
 
 .agent-section-head {
@@ -189,8 +189,8 @@
 .agent-log-item {
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffefa;
-  box-shadow: 0 1px 2px rgba(24, 23, 20, 0.04), 0 6px 18px -12px rgba(24, 23, 20, 0.14);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -200,12 +200,12 @@
 }
 
 .agent-pending-card {
-  --spot-color: rgba(252, 85, 38, 0.075);
+  --spot-color: rgba(252, 85, 38, 0.09);
 }
 
 .agent-pending-card:hover {
-  border-color: #bfb8aa;
-  box-shadow: 0 2px 6px rgba(24, 23, 20, 0.06), 0 12px 24px -14px rgba(24, 23, 20, 0.2);
+  border-color: var(--line-strong);
+  box-shadow: 0 2px 6px rgba(24, 23, 20, 0.08), 0 12px 24px -14px rgba(24, 23, 20, 0.24);
 }
 
 .agent-pending-card.destructive {
@@ -214,12 +214,18 @@
   --spot-color: rgba(182, 51, 18, 0.07);
 }
 
+[data-theme='dark'] .agent-pending-card.destructive {
+  border-color: #7c3d2d;
+  background: #2b1813;
+  --spot-color: rgba(252, 85, 38, 0.14);
+}
+
 .agent-pending-card.destructive:hover {
   border-color: #c57866;
 }
 
 .agent-log-item:hover {
-  border-color: #c7c0b3;
+  border-color: var(--line-strong);
 }
 
 .agent-card-meta {
@@ -256,16 +262,26 @@
   color: #1f4d35;
 }
 
+[data-theme='dark'] .agent-pill.ok {
+  background: #1c3528;
+  color: #9be0b7;
+}
+
 .agent-pill.pending_review {
   background: #fae8cf;
   color: #6f4007;
 }
 
+[data-theme='dark'] .agent-pill.pending_review {
+  background: #3d2c14;
+  color: #f4c686;
+}
+
 .agent-pill.denied,
 .agent-pill.error,
 .agent-pill.danger {
-  background: #f8ddd3;
-  color: #8f220e;
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .agent-pill.rejected,
@@ -277,9 +293,9 @@
 .agent-diff {
   font-size: .8rem;
   line-height: 1.45;
-  background: #f4f1ea;
-  border: 1px solid #e6e0d4;
-  border-left: 2px solid var(--line);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--line-strong);
   border-radius: 6px;
   padding: 8px 10px;
   display: flex;
@@ -291,6 +307,12 @@
   background: #f9ebe5;
   border-color: #ebd0c7;
   border-left-color: #d9a092;
+}
+
+[data-theme='dark'] .agent-pending-card.destructive .agent-diff {
+  background: #231410;
+  border-color: #5a2c20;
+  border-left-color: #b45d44;
 }
 
 .agent-diff span {

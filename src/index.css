@@ -8,14 +8,34 @@
 }
 
 :root {
+  color-scheme: light;
   --paper: #f7f5ef;
+  --surface: #fffefa;
+  --surface-2: #edeae1;
+  --surface-track: #ede8dd;
+  --surface-hover: #fbf9f3;
   --ink: #201e1b;
   --muted: #6b655d;
+  --muted-strong: #554f47;
   --line: #d6d1c7;
+  --line-soft: #dcd6ca;
+  --line-strong: #c6bdb0;
   --ash: #eae6dc;
+  --ash-hover: #ded9cf;
   --red: #b63312;
+  --red-hover: #90280f;
+  --accent-text: #9c280e;
+  --accent-border: #d6b8ac;
   --flare: #fc5526;
   --night: #181714;
+  --danger-text: #a22915;
+  --danger-bg: #f8ddd3;
+  --notice-ok: #385245;
+  --notice-error-text: #9c2817;
+  --notice-error-bg: #fce4d7;
+  --border-subtle: rgba(32, 30, 27, 0.12);
+  --shadow-card: 0 1px 2px #201e1b0a, 0 8px 24px #201e1b08;
+  --shadow-pill: 0 1px 3px rgba(32, 30, 27, 0.1), inset 0 0 0 1px var(--accent-border);
   --mono: 'IBM Plex Mono', monospace;
   --edge: clamp(20px, 4.3vw, 100px);
   --ease: cubic-bezier(.22,.8,.22,1);
@@ -25,6 +45,36 @@
   background: var(--paper);
   accent-color: var(--red);
   scrollbar-color: #989286 transparent;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #12110f;
+  --surface: #1c1a17;
+  --surface-2: #181613;
+  --surface-track: #24211d;
+  --surface-hover: #211f1b;
+  --ink: #f4efe6;
+  --muted: #aba396;
+  --muted-strong: #c2bab0;
+  --line: #34302a;
+  --line-soft: #2c2923;
+  --line-strong: #4a443c;
+  --ash: #26231e;
+  --ash-hover: #322e27;
+  --red: #c43a16;
+  --red-hover: #dd4b23;
+  --accent-text: #ff9470;
+  --accent-border: #7a3e2d;
+  --night: #0c0b09;
+  --danger-text: #ffa68c;
+  --danger-bg: #3b1e16;
+  --notice-ok: #8dd1a9;
+  --notice-error-text: #ffb19c;
+  --notice-error-bg: #3b1e16;
+  --border-subtle: rgba(244, 239, 230, 0.11);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.28), 0 10px 28px rgba(0, 0, 0, 0.22);
+  --shadow-pill: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--accent-border);
+  scrollbar-color: #5c564c transparent;
 }
 * { box-sizing: border-box }
 body,h1,h2,h3,p,figure { margin: 0 }
@@ -44,7 +94,7 @@ button:active:not(:disabled) { scale: .97 }
 button:disabled { cursor: not-allowed; opacity: .48 }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px }
 svg { flex-shrink: 0; stroke-width: 1.7 }
-input,select,textarea { border: 1px solid var(--line); border-radius: 8px; background: #fffefa; padding: 10px 12px; caret-color: var(--red) }
+input,select,textarea { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; caret-color: var(--red) }
 input::placeholder,textarea::placeholder { color: var(--muted); opacity: 1 }
 select { cursor: pointer; text-overflow: ellipsis }
 textarea { resize: vertical }

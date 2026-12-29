@@ -1,6 +1,7 @@
 .guided-tour {
   position: fixed; z-index: 12; bottom: max(20px,env(safe-area-inset-bottom)); right: var(--edge);
-  background: var(--night); color: var(--paper); width: min(400px,calc(100% - 32px)); padding: 24px;
+  background: var(--night); color: #f4efe6; width: min(400px,calc(100% - 32px)); padding: 24px;
+  border: 1px solid rgba(255,250,241,.1);
   box-shadow: 0 15px 52px #170c053b; border-radius: 14px; animation: settle .32s var(--ease);
   max-height: 82svh; overflow-y: auto;
 }
@@ -13,8 +14,8 @@
 .tour-progress .complete { background: #ff8968 }
 .tour-actions { margin: 22px -6px 0 }
 .tour-actions button { padding-inline: 10px }
-.tour-actions button:not(.primary):hover { color: var(--ink) }
-.tour-actions .primary { background: #f9ebdc; color: var(--ink) }
+.tour-actions button:not(.primary):hover { color: #181714 }
+.tour-actions .primary { background: #f9ebdc; color: #181714 }
 .tour-actions .primary:not(:disabled):hover { color: white }
 .guided-tour button:focus-visible { outline-color: #f49f7f }
 [data-tour-highlight] { outline: 2px solid #e95124; outline-offset: 4px; border-radius: 6px; scroll-margin-block: 24px }

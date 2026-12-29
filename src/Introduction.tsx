@@ -17,6 +17,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Mark from './Mark'
+import ThemeToggle from './ThemeToggle'
 import { Magnetic, TiltCard } from './motion'
 import { MagicBento, MagnetLines, ScrollVelocity, ShowreelDock, TextPressure } from './ShowreelBits'
 import type { ShowreelDockItem } from './ShowreelBits'
@@ -386,11 +387,14 @@ export default function Introduction({ enter }: { enter: () => void }) {
     <div className="introduction" ref={intro}>
       <header className={'intro-head' + (chapter === 2 ? ' light' : '')}>
         <Mark />
-        <Magnetic>
-          <button className="enter" onClick={enter}>
-            Open workspace <ArrowUpRight size={19} />
-          </button>
-        </Magnetic>
+        <div className="intro-head-actions">
+          <Magnetic>
+            <button className="enter" onClick={enter}>
+              Open workspace <ArrowUpRight size={19} />
+            </button>
+          </Magnetic>
+          <ThemeToggle />
+        </div>
         <nav aria-label="Introduction">
           {chapters.map((label, i) => (
             <button

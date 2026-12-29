@@ -959,3 +959,42 @@ test('agent console defaults to review mode, supports permissions, undo, playgro
     expect(violations).toEqual([])
   }
 })
+
+test('dark mode toggles with persistence, clean contrast, and no overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.goto('/')
+  const introToggle = page.getByRole('banner').getByRole('button', { name: 'Switch to dark mode' })
+  await expect(introToggle).toBeVisible()
+  await introToggle.click()
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark')
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('project-v-theme-v1'))).toBe('dark')
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark')
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#12110f')
+  await page.getByRole('button', { name: 'Open workspace' }).click()
+  await page.getByRole('button', { name: 'Skip tour' }).click()
+  page.once('dialog', (dialog) => void dialog.accept())
+  await page.locator('#import-backup').setInputFiles({
+    name: 'demo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(fixture)),
+  })
+  await expect(item(page, prompt.title)).toBeVisible()
+  for (const width of [1366, 320]) {
+    await page.setViewportSize({ width, height: 768 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    const violations = (await new AxeBuilder({ page }).analyze()).violations.filter((entry) =>
+      ['critical', 'serious'].includes(entry.impact ?? ''),
+    )
+    expect(violations).toEqual([])
+  }
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.getByRole('button', { name: 'Agent console' }).click()
+  const agentViolations = (await new AxeBuilder({ page }).analyze()).violations.filter((entry) =>
+    ['critical', 'serious'].includes(entry.impact ?? ''),
+  )
+  expect(agentViolations).toEqual([])
+  await page.getByRole('button', { name: 'Close agent console' }).click()
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.theme)).toBe('light')
+})
